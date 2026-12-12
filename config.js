@@ -175,9 +175,6 @@ const SITE_CONFIG = {
       "Please do not erase my signature or claim authorship; credit me (Menadd) when posting."
     ]
   },
-
-  // Gallery items: put your files in /images/ and set isNsfw: true for 18+ works
-// Gallery items: put your files in /images/ and set isNsfw: true for 18+ works
   gallery: [
     {
       title: "Dragon Example",
