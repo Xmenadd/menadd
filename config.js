@@ -219,3 +219,4 @@ const SITE_CONFIG = {
       isNsfw: false
     }
   ]
+};
