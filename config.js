@@ -14,12 +14,12 @@ const SITE_CONFIG = {
   avatarImage: "images/avatar1.jpg",
 
   // Direct contact & payment links
+  discordServerUrl: "https://discord.gg/FQD87e2Z3r",
   discordDmUrl: "https://discord.com/users/681902163353665547",
-  discordServerUrl: "https://discord.gg/9TA8pcXey",
   lavaTopUrl: "https://app.lava.top/menadd",
 
   socials: [
-    { name: "Discord DM", url: "https://discord.com/users/681902163353665547", icon: "discord" },
+    { name: "Discord", url: "https://discord.gg/FQD87e2Z3r", icon: "discord" },
     { name: "X / Twitter", url: "https://x.com/_menadd_", icon: "x" },
     { name: "TikTok", url: "https://www.tiktok.com/@_menadd_", icon: "tiktok" },
     { name: "Fur Affinity", url: "https://www.furaffinity.net/user/menadd", icon: "paw" },
