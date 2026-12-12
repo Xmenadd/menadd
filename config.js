@@ -177,48 +177,48 @@ const SITE_CONFIG = {
   },
 
   // Gallery items: put your files in /images/ and set isNsfw: true for 18+ works
+// Gallery items: put your files in /images/ and set isNsfw: true for 18+ works
   gallery: [
     {
       title: "Dragon Example",
       tag: "Full Colored • Dragon",
-      image: "dragon1.jpg", // e.g. "images/art1.jpg"
+      image: "images/dragon1.jpg",
       isNsfw: false
     },
     {
       title: "Feral",
       tag: "Sketch • Feral",
-      image: "feral.jpg",
+      image: "images/feral.jpg",
       isNsfw: false
     },
     {
       title: "Anthro Art",
       tag: "Simple Colored • Anthro",
-      image: "anthro.jpg",
+      image: "images/anthro.jpg",
       isNsfw: false
     },
     {
       title: "NSFW Example",
       tag: "NSFW • 18+",
-      image: "nsfw1.jpg",
+      image: "images/nsfw1.jpg",
       isNsfw: true
     },
     {
       title: "Vibe Scene",
       tag: "Full Colored • Detailed BG",
-      image: "vibe.jpg",
+      image: "images/vibe.jpg",
       isNsfw: false
     },
     {
       title: "NSFW Example",
       tag: "NSFW / Gore • 18+",
-      image: "nsfw2.jpg",
+      image: "images/nsfw2.jpg",
       isNsfw: true
     },
-     {
+    {
       title: "Avatar Example",
       tag: "Simple Colored • Not detailed BG",
-      image: "avatar.jpg",
+      image: "images/avatar.jpg",
       isNsfw: false
     }
   ]
-};
