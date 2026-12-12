@@ -11,7 +11,7 @@ const SITE_CONFIG = {
 
   // Replace with your real avatar path inside /images/, e.g. "images/avatar.png"
   // Empty string uses a built-in stylized dragon placeholder
-  avatarImage: "",
+  avatarImage: "images/avatar1.jpg",
 
   // Direct contact & payment links
   discordDmUrl: "https://discord.com/users/681902163353665547",
@@ -35,21 +35,21 @@ const SITE_CONFIG = {
     {
       num: "01",
       label: "SKETCH",
-      image: "", // e.g. "images/preview-sketch.jpg"
+      image: "images/sketch1.jpg", // e.g. "images/preview-sketch.jpg"
       goTo: "builder",
       styleId: "sketch"
     },
     {
       num: "02",
       label: "SIMPLE COLOR",
-      image: "", // e.g. "images/preview-simple.jpg"
+      image: "images/simple1.jpg", // e.g. "images/preview-simple.jpg"
       goTo: "builder",
       styleId: "simple"
     },
     {
       num: "03",
       label: "FULL COLOR",
-      image: "", // e.g. "images/preview-full.jpg"
+      image: "images/full1.jpg", // e.g. "images/preview-full.jpg"
       goTo: "builder",
       styleId: "full"
     }
