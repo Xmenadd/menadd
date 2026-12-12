@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MENADD — Commissions & Portfolio</title>
+
+  <!-- Google Fonts: Amarante (Art Nouveau display, close to Behrens Antiqua) + Plus Jakarta Sans (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amarante&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--purple" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--gold" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- ==================== VIEW 1: HOME HERO CARD ==================== -->
+    <section id="view-home" class="view view--active" aria-label="Home">
+      <div class="hero-card">
+        <span class="corner corner--tl" aria-hidden="true"></span>
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--bl" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+
+        <div class="hero-card__body">
+          <!-- Left column -->
+          <div class="hero-info">
+            <div class="hero-header">
+              <div class="avatar-ring">
+                <img id="artist-avatar" src="" alt="Menadd avatar" />
+              </div>
+              <div>
+                <h1 id="artist-name" class="display-title">MENADD</h1>
+                <p id="artist-tagline" class="hero-subtitle">DRAGONS • FERAL • ANTHRO • SFW / NSFW</p>
+              </div>
+            </div>
+
+            <div class="status-row">
+              <span id="status-badge" class="status-pill">
+                <span class="status-dot"></span>
+                <span id="status-text">commissions are open</span>
+              </span>
+              <span id="slots-text" class="slots-text">6/6 slots available</span>
+            </div>
+
+            <!-- 3 Main Navigation Buttons -->
+            <nav class="hero-nav" aria-label="Main sections">
+              <button class="nav-btn" data-go="tos">
+                <span class="nav-btn__arrow">›</span>
+                <span>T.O.S. &amp; Price List</span>
+              </button>
+              <button class="nav-btn nav-btn--accent" data-go="builder">
+                <span class="nav-btn__arrow">›</span>
+                <span>Order Builder</span>
+              </button>
+              <button class="nav-btn" data-go="gallery">
+                <span class="nav-btn__arrow">›</span>
+                <span>Art Gallery</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- Right column: 3 tilted preview cards -->
+          <div class="hero-cards-showcase" id="hero-showcase" aria-label="Commission style previews">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+
+        <footer class="hero-card__footer">
+          <div id="hero-socials" class="social-links"></div>
+          <p class="footer-caption">Menadd • Commissions &amp; Portfolio</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: T.O.S. & PRICE LIST ==================== -->
+    <section id="view-tos" class="view" aria-label="Terms of Service and Price List">
+      <div class="page-panel">
+        <div class="page-topbar">
+          <button class="back-btn" data-go="home">‹ Home</button>
+          <button class="cta-mini" data-go="builder">Open Order Builder ›</button>
+        </div>
+
+        <header class="page-header">
+          <h2 class="display-title page-title">PRICE LIST</h2>
+          <p class="page-subtitle">Dragons • Feral • Anthro • SFW / NSFW</p>
+        </header>
+
+        <!-- Price Cards Grid -->
+        <div id="price-cards-grid" class="price-grid"></div>
+
+        <p class="price-note">
+          Free background options: solid color, simple gradients, abstract shapes.
+          Payment only via <strong>Lava.top</strong> (100% prepayment within 24h).
+        </p>
+
+        <div class="divider"></div>
+
+        <!-- How to order -->
+        <div class="info-section">
+          <h3 class="section-heading">HOW TO ORDER</h3>
+          <ol class="steps-list">
+            <li>Choose your commission type (or use the <strong>Order Builder</strong>)</li>
+            <li>Send me your character references on Discord</li>
+            <li>Discuss the details, pose, and final background price</li>
+            <li>Make a 100% prepayment via Lava.top within 24 hours</li>
+            <li>I draw your order and send sketch WIPs for approval</li>
+            <li>Receive your finished high-resolution artwork!</li>
+          </ol>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- T.O.S. -->
+        <div class="info-section">
+          <h3 class="section-heading">TERMS OF SERVICE</h3>
+
+          <div class="draw-grid">
+            <div class="draw-box draw-box--yes">
+              <h4>✦ I Draw</h4>
+              <ul id="tos-draw-list"></ul>
+            </div>
+            <div class="draw-box draw-box--no">
+              <h4>✕ I Don't Draw</h4>
+              <ul id="tos-dont-list"></ul>
+            </div>
+          </div>
+
+          <ul id="tos-rules-list" class="rules-list"></ul>
+        </div>
+
+        <div class="page-bottom-actions">
+          <a id="lava-btn" class="pill-btn pill-btn--outline" href="#" target="_blank" rel="noopener noreferrer">
+            Pay via Lava.top ↗
+          </a>
+          <button class="pill-btn pill-btn--gold" data-go="builder">Go to Order Builder ›</button>
+          <button class="pill-btn" data-go="home">✓ Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ORDER BUILDER ==================== -->
+    <section id="view-builder" class="view" aria-label="Order Builder">
+      <div class="page-panel">
+        <div class="page-topbar">
+          <button class="back-btn" data-go="home">‹ Home</button>
+          <button class="cta-mini" data-go="tos">View T.O.S. &amp; Prices ›</button>
+        </div>
+
+        <header class="page-header">
+          <div class="sparkle-badge" aria-hidden="true">✦</div>
+          <h2 class="display-title page-title">ORDER BUILDER</h2>
+          <p class="page-subtitle">
+            Configure your commission, copy the ready summary, and send it to my Discord
+          </p>
+        </header>
+
+        <form id="builder-form" class="builder-form" onsubmit="return false;">
+          <!-- Step 1: Style -->
+          <div class="builder-block">
+            <label class="builder-label">1. RENDER STYLE</label>
+            <div id="builder-styles" class="option-grid option-grid--3"></div>
+          </div>
+
+          <!-- Step 2: Format -->
+          <div class="builder-block">
+            <label class="builder-label">2. FORMAT</label>
+            <div id="builder-formats" class="option-grid option-grid--3"></div>
+          </div>
+
+          <!-- Step 3: Background -->
+          <div class="builder-block">
+            <label class="builder-label">3. BACKGROUND</label>
+            <div id="builder-backgrounds" class="option-grid option-grid--2"></div>
+          </div>
+
+          <!-- Step 4: Extra Characters -->
+          <div class="builder-block">
+            <label class="builder-label">4. ADDITIONAL CHARACTERS</label>
+            <div class="counter-row">
+              <div>
+                <div class="counter-title">Extra characters</div>
+                <div id="extra-char-rate-hint" class="counter-hint">+$15 per additional character</div>
+              </div>
+              <div class="counter-controls">
+                <button type="button" id="char-minus" class="counter-btn" aria-label="Remove character">−</button>
+                <span id="char-count" class="counter-value">0</span>
+                <button type="button" id="char-plus" class="counter-btn" aria-label="Add character">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Add-ons -->
+          <div class="builder-block">
+            <label class="builder-label">5. ADDITIONAL OPTIONS</label>
+            <div id="builder-addons" class="addon-list"></div>
+          </div>
+
+          <!-- Step 6: Optional details -->
+          <div class="builder-block">
+            <label class="builder-label">6. COMMISSION DETAILS</label>
+            <div class="inputs-stack">
+              <div class="field">
+                <label for="input-char-name">Character name</label>
+                <input id="input-char-name" type="text" placeholder="Optional — e.g. Ignis" />
+              </div>
+              <div class="field">
+                <label for="input-refs">Reference link(s)</label>
+                <input id="input-refs" type="text" placeholder="Optional — Toyhouse / Google Drive / Imgur link" />
+              </div>
+              <div class="field">
+                <label for="input-notes">Brief idea / pose / mood</label>
+                <textarea id="input-notes" rows="3" placeholder="Optional — pose, lighting, expression, NSFW/gore details..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total bar -->
+          <div class="builder-summary">
+            <div>
+              <div class="summary-kicker">ESTIMATED TOTAL</div>
+              <div id="total-price" class="summary-price">$25</div>
+              <div id="total-breakdown" class="summary-breakdown">Sketch • Bust ($25) • Est. ~1 week</div>
+            </div>
+            <button type="button" id="submit-order-btn" class="pill-btn pill-btn--gold pill-btn--lg">
+              Copy Order &amp; Open Discord ↗
+            </button>
+          </div>
+        </form>
+
+        <!-- Result / Copy confirmation panel -->
+        <div id="order-result-box" class="order-result hidden" role="status" aria-live="polite">
+          <div class="order-result__header">
+            <span class="order-result__badge">✓ Copied to clipboard!</span>
+            <button type="button" id="copy-again-btn" class="cta-mini">Copy again</button>
+          </div>
+          <p class="order-result__hint">
+            Paste this message into my Discord DMs. If Discord doesn't allow direct messages right away,
+            join my server first using the button below!
+          </p>
+          <pre id="order-preview-text" class="order-preview-pre"></pre>
+          <div class="order-result__actions">
+            <a id="discord-dm-link" class="pill-btn pill-btn--gold" href="#" target="_blank" rel="noopener noreferrer">
+              Open Discord DM ↗
+            </a>
+            <a id="discord-server-link" class="pill-btn pill-btn--outline" href="#" target="_blank" rel="noopener noreferrer">
+              Join Discord Server ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: GALLERY ==================== -->
+    <section id="view-gallery" class="view" aria-label="Art Gallery">
+      <div class="page-panel page-panel--wide">
+        <div class="page-topbar">
+          <button class="back-btn" data-go="home">‹ Home</button>
+          <label class="nsfw-toggle">
+            <input type="checkbox" id="nsfw-toggle-checkbox" />
+            <span class="nsfw-toggle__track"></span>
+            <span class="nsfw-toggle__label">Show NSFW (18+)</span>
+          </label>
+        </div>
+
+        <header class="page-header">
+          <h2 class="display-title page-title">ART GALLERY</h2>
+          <p class="page-subtitle">Selected examples • NSFW artworks are blurred by default</p>
+        </header>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+
+        <div class="page-bottom-actions">
+          <button class="pill-btn pill-btn--gold" data-go="builder">Commission Similar ›</button>
+          <button class="pill-btn" data-go="home">✓ Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox modal for Gallery -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Artwork preview">
+    <button id="lightbox-close" class="lightbox__close" aria-label="Close preview">✕</button>
+    <div class="lightbox__content">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox__caption"></p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
