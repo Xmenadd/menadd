@@ -3,7 +3,6 @@
 // ============================================================
 
 (function () {
-  // Built-in SVG placeholder generator so no broken images appear before adding your artworks
   function makePlaceholder(label, hueA = "#2a174d", hueB = "#f5c518") {
     const svg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
@@ -33,7 +32,54 @@
     reddit: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm5.8 11.4c0 .2.1.4.1.6 0 2.7-3.1 4.8-6.9 4.8-3.8 0-6.9-2.1-6.9-4.8 0-.2 0-.4.1-.6a1.5 1.5 0 0 1 2-2.1 8.4 8.4 0 0 1 4.4-1.4l.8-3.9 2.7.6a1.1 1.1 0 1 1-.2.8l-2-.4-.6 2.8a8.4 8.4 0 0 1 4.4 1.4 1.5 1.5 0 0 1 2.1 2.2Z"/></svg>'
   };
 
-  // State for Order Builder
+  // ==================== THEME TOGGLE ====================
+  function initTheme() {
+    const root = document.documentElement;
+    const btn = document.getElementById("theme-toggle");
+    const icon = document.getElementById("theme-icon");
+    const label = document.getElementById("theme-label");
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("menadd_theme", theme);
+      if (theme === "light") {
+        icon.textContent = "🌙";
+        label.textContent = "Dark";
+      } else {
+        icon.textContent = "☀";
+        label.textContent = "Light";
+      }
+    }
+
+    const saved = localStorage.getItem("menadd_theme");
+    applyTheme(saved === "light" ? "light" : "dark");
+
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+  }
+
+  // ==================== LIGHTBOX ====================
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbCap = document.getElementById("lightbox-caption");
+
+  function openLightbox(src, caption) {
+    lbImg.src = src;
+    lbImg.alt = caption;
+    lbCap.textContent = caption;
+    lightbox.classList.remove("hidden");
+  }
+
+  document.getElementById("lightbox-close").addEventListener("click", () => {
+    lightbox.classList.add("hidden");
+  });
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.classList.add("hidden");
+  });
+
+  // ==================== NAVIGATION ====================
   const builderState = {
     styleId: SITE_CONFIG.styles[0].id,
     formatId: SITE_CONFIG.formats[0].id,
@@ -42,7 +88,6 @@
     addons: new Set()
   };
 
-  // ==================== NAVIGATION ====================
   const views = {
     home: document.getElementById("view-home"),
     tos: document.getElementById("view-tos"),
@@ -90,7 +135,6 @@
     }
     document.getElementById("slots-text").textContent = SITE_CONFIG.slotsText;
 
-    // 3 tilted cards
     const showcase = document.getElementById("hero-showcase");
     showcase.innerHTML = SITE_CONFIG.heroPreviews
       .map(
@@ -105,7 +149,6 @@
       )
       .join("");
 
-    // Social links
     const socialsEl = document.getElementById("hero-socials");
     socialsEl.innerHTML = SITE_CONFIG.socials
       .map(
@@ -117,27 +160,72 @@
       .join("");
   }
 
-  // ==================== INIT PRICE & T.O.S. ====================
-  function initTosAndPrices() {
-    const grid = document.getElementById("price-cards-grid");
-    grid.innerHTML = SITE_CONFIG.styles
-      .map(
-        (st) => `
-      <article class="price-card">
-        <h3 class="price-card__title">${st.name}</h3>
-        <p class="price-card__deadline">Deadline: ${st.deadline}</p>
-        <ul class="price-card__rows">
-          <li><span>Bust</span><strong>$${st.prices.bust}</strong></li>
-          <li><span>Half-body</span><strong>$${st.prices.half}</strong></li>
-          <li><span>Full-body</span><strong>$${st.prices.full}</strong></li>
-        </ul>
-        <div class="price-card__extras">
-          <div>Background: ${st.bgRangeLabel}</div>
-          <div>Extra character: +$${st.extraCharPrice}</div>
-        </div>
-      </article>`
-      )
+  // ==================== PRICE CARDS (T.O.S. + BUILDER) ====================
+  function buildPriceCardsMarkup(withExamples) {
+    return SITE_CONFIG.styles
+      .map((st) => {
+        let examplesHtml = "";
+        if (withExamples) {
+          const fallbackPreview = SITE_CONFIG.heroPreviews.find((p) => p.styleId === st.id);
+          const list =
+            Array.isArray(st.examples) && st.examples.length > 0
+              ? st.examples
+              : fallbackPreview && fallbackPreview.image
+              ? [fallbackPreview.image]
+              : [];
+
+          if (list.length > 0) {
+            examplesHtml = `
+              <div class="price-card__examples-label">Examples (click to zoom)</div>
+              <div class="price-card__examples">
+                ${list
+                  .map(
+                    (imgPath, idx) => `
+                  <button type="button" class="price-example-thumb" data-zoom-src="${imgPath}" data-zoom-caption="${st.name} • Example ${idx + 1}">
+                    <img src="${imgPath}" alt="${st.name} example ${idx + 1}" loading="lazy" />
+                  </button>`
+                  )
+                  .join("")}
+              </div>`;
+          }
+        }
+
+        return `
+        <article class="price-card">
+          <h3 class="price-card__title">${st.name}</h3>
+          <p class="price-card__deadline">Deadline: ${st.deadline}</p>
+          <ul class="price-card__rows">
+            <li><span>Bust</span><strong>$${st.prices.bust}</strong></li>
+            <li><span>Half-body</span><strong>$${st.prices.half}</strong></li>
+            <li><span>Full-body</span><strong>$${st.prices.full}</strong></li>
+          </ul>
+          <div class="price-card__extras">
+            <div>Background: ${st.bgRangeLabel}</div>
+            <div>Extra character: +$${st.extraCharPrice}</div>
+          </div>
+          ${examplesHtml}
+        </article>`;
+      })
       .join("");
+  }
+
+  function initTosAndPrices() {
+    const tosGrid = document.getElementById("tos-price-cards-grid");
+    tosGrid.innerHTML = buildPriceCardsMarkup(true);
+
+    // Lightbox click for price examples
+    tosGrid.addEventListener("click", (e) => {
+      const thumb = e.target.closest("[data-zoom-src]");
+      if (!thumb) return;
+      openLightbox(
+        thumb.getAttribute("data-zoom-src"),
+        thumb.getAttribute("data-zoom-caption")
+      );
+    });
+
+    // Repeated compact price list in Order Builder (without extra images, clean like screenshot)
+    document.getElementById("builder-price-cards-grid").innerHTML =
+      buildPriceCardsMarkup(false);
 
     document.getElementById("tos-draw-list").innerHTML = SITE_CONFIG.tos.iDraw
       .map((item) => `<li>${item}</li>`)
@@ -160,7 +248,6 @@
   function renderBuilderOptions() {
     const styleObj = getSelectedStyle();
 
-    // 1. Styles
     document.getElementById("builder-styles").innerHTML = SITE_CONFIG.styles
       .map(
         (st) => `
@@ -172,7 +259,6 @@
       )
       .join("");
 
-    // 2. Formats (dynamic prices for chosen style)
     document.getElementById("builder-formats").innerHTML = SITE_CONFIG.formats
       .map((fmt) => {
         const price = styleObj.prices[fmt.id];
@@ -184,7 +270,6 @@
       })
       .join("");
 
-    // 3. Backgrounds (dynamic prices for chosen style)
     document.getElementById("builder-backgrounds").innerHTML = SITE_CONFIG.backgrounds
       .map((bg) => {
         const bgPrice = bg.prices[styleObj.id];
@@ -197,12 +282,10 @@
       })
       .join("");
 
-    // 4. Extra characters hint
     document.getElementById("extra-char-rate-hint").textContent =
       `+$${styleObj.extraCharPrice} per additional character (${styleObj.name})`;
     document.getElementById("char-count").textContent = builderState.extraChars;
 
-    // 5. Addons
     document.getElementById("builder-addons").innerHTML = SITE_CONFIG.addons
       .map((ad) => {
         const checked = builderState.addons.has(ad.id);
@@ -442,10 +525,6 @@
       renderGallery();
     });
 
-    const lightbox = document.getElementById("lightbox");
-    const lbImg = document.getElementById("lightbox-img");
-    const lbCap = document.getElementById("lightbox-caption");
-
     document.getElementById("gallery-grid").addEventListener("click", (e) => {
       const card = e.target.closest("[data-gallery-idx]");
       if (!card) return;
@@ -459,21 +538,12 @@
       }
 
       const imgSrc = card.querySelector("img").src;
-      lbImg.src = imgSrc;
-      lbImg.alt = item.title;
-      lbCap.textContent = `${item.title} — ${item.tag}`;
-      lightbox.classList.remove("hidden");
-    });
-
-    document.getElementById("lightbox-close").addEventListener("click", () => {
-      lightbox.classList.add("hidden");
-    });
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.classList.add("hidden");
+      openLightbox(imgSrc, `${item.title} — ${item.tag}`);
     });
   }
 
   // ==================== BOOTSTRAP ====================
+  initTheme();
   initHome();
   initTosAndPrices();
   renderBuilderOptions();
