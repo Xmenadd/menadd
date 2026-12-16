@@ -56,6 +56,7 @@ const SITE_CONFIG = {
   ],
 
   // Render styles & base prices
+  // Render styles & base prices
   styles: [
     {
       id: "sketch",
@@ -64,7 +65,8 @@ const SITE_CONFIG = {
       description: "Clean expressive sketch with light shading",
       prices: { bust: 25, half: 35, full: 45 },
       extraCharPrice: 15,
-      bgRangeLabel: "+$5 – $20"
+      bgRangeLabel: "+$5 – $20",
+      examples: ["images/sketch1.jpg", "images/feral.jpg"]
     },
     {
       id: "simple",
@@ -73,7 +75,8 @@ const SITE_CONFIG = {
       description: "Clean lineart, flat colors & soft cel-shading",
       prices: { bust: 55, half: 70, full: 100 },
       extraCharPrice: 35,
-      bgRangeLabel: "+$10 – $30"
+      bgRangeLabel: "+$10 – $30",
+      examples: ["images/simple1.jpg", "images/anthro.jpg"]
     },
     {
       id: "full",
@@ -82,7 +85,8 @@ const SITE_CONFIG = {
       description: "Full render, atmospheric lighting & detailed textures",
       prices: { bust: 125, half: 150, full: 200 },
       extraCharPrice: 50,
-      bgRangeLabel: "+$20 – $100"
+      bgRangeLabel: "+$20 – $100",
+      examples: ["images/full1.jpg", "images/dragon1.jpg"]
     }
   ],
 
