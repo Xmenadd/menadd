@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MENADD — Commissions & Portfolio</title>
 
-  <!-- Google Fonts: Amarante (Art Nouveau display, close to Behrens Antiqua) + Plus Jakarta Sans (clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,6 +17,14 @@
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--purple" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--gold" aria-hidden="true"></div>
+
+  <!-- Theme Switcher (top-right corner) -->
+  <div class="theme-switcher">
+    <button id="theme-toggle" type="button" class="theme-btn" aria-label="Switch theme">
+      <span id="theme-icon">☀</span>
+      <span id="theme-label">Light</span>
+    </button>
+  </div>
 
   <main class="app-shell">
     <!-- ==================== VIEW 1: HOME HERO CARD ==================== -->
@@ -66,9 +73,12 @@
             </nav>
           </div>
 
-          <!-- Right column: 3 tilted preview cards -->
-          <div class="hero-cards-showcase" id="hero-showcase" aria-label="Commission style previews">
-            <!-- Populated by script.js -->
+          <!-- Right column: caption + 3 tilted preview cards -->
+          <div class="hero-showcase-wrap">
+            <p class="showcase-heading">Pick commission type:</p>
+            <div class="hero-cards-showcase" id="hero-showcase" aria-label="Commission style previews">
+              <!-- Populated by script.js -->
+            </div>
           </div>
         </div>
 
@@ -81,7 +91,7 @@
 
     <!-- ==================== VIEW 2: T.O.S. & PRICE LIST ==================== -->
     <section id="view-tos" class="view" aria-label="Terms of Service and Price List">
-      <div class="page-panel">
+      <div class="page-panel page-panel--medium">
         <div class="page-topbar">
           <button class="back-btn" data-go="home">‹ Home</button>
           <button class="cta-mini" data-go="builder">Open Order Builder ›</button>
@@ -92,8 +102,8 @@
           <p class="page-subtitle">Dragons • Feral • Anthro • SFW / NSFW</p>
         </header>
 
-        <!-- Price Cards Grid -->
-        <div id="price-cards-grid" class="price-grid"></div>
+        <!-- Price Cards Grid WITH artwork examples -->
+        <div id="tos-price-cards-grid" class="price-grid"></div>
 
         <p class="price-note">
           Free background options: solid color, simple gradients, abstract shapes.
@@ -147,11 +157,26 @@
 
     <!-- ==================== VIEW 3: ORDER BUILDER ==================== -->
     <section id="view-builder" class="view" aria-label="Order Builder">
-      <div class="page-panel">
+      <div class="page-panel page-panel--medium">
         <div class="page-topbar">
           <button class="back-btn" data-go="home">‹ Home</button>
-          <button class="cta-mini" data-go="tos">View T.O.S. &amp; Prices ›</button>
+          <button class="cta-mini" data-go="tos">View T.O.S. &amp; Examples ›</button>
         </div>
+
+        <!-- Price List repeated at the top of Order Builder -->
+        <header class="page-header">
+          <h2 class="display-title page-title">PRICE LIST</h2>
+          <p class="page-subtitle">Dragons • Feral • Anthro • SFW / NSFW</p>
+        </header>
+
+        <div id="builder-price-cards-grid" class="price-grid"></div>
+
+        <p class="price-note">
+          Free background options: solid color, simple gradients, abstract shapes.
+          Payment only via <strong>Lava.top</strong> (100% prepayment within 24h).
+        </p>
+
+        <div class="divider"></div>
 
         <header class="page-header">
           <div class="sparkle-badge" aria-hidden="true">✦</div>
@@ -241,8 +266,7 @@
             <button type="button" id="copy-again-btn" class="cta-mini">Copy again</button>
           </div>
           <p class="order-result__hint">
-            Paste this message into my Discord DMs. If Discord doesn't allow direct messages right away,
-            join my server first using the button below!
+            Join my Discord server first and send this copied message to me in DMs or an order ticket!
           </p>
           <pre id="order-preview-text" class="order-preview-pre"></pre>
           <div class="order-result__actions">
@@ -284,7 +308,7 @@
     </section>
   </main>
 
-  <!-- Lightbox modal for Gallery -->
+  <!-- Lightbox modal for Gallery & Price Examples -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Artwork preview">
     <button id="lightbox-close" class="lightbox__close" aria-label="Close preview">✕</button>
     <div class="lightbox__content">
