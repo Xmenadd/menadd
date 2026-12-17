@@ -7,7 +7,6 @@ const SITE_CONFIG = {
   artistName: "MENADD",
   tagline: "DRAGONS • FERAL • ANTHRO • SFW / NSFW",
   commissionsOpen: true, // set to false when closed
-  slotsText: "6/6 slots available",
 
   // Replace with your real avatar path inside /images/, e.g. "images/avatar.png"
   // Empty string uses a built-in stylized dragon placeholder
