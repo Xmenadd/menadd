@@ -66,7 +66,7 @@ const SITE_CONFIG = {
       prices: { bust: 25, half: 35, full: 45 },
       extraCharPrice: 15,
       bgRangeLabel: "+$5 – $20",
-      examples: ["images/sketch1.jpg", "images/feral.jpg"]
+      examples: ["images/sketch1.jpg", "images/sketch2.jpg"]
     },
     {
       id: "simple",
@@ -76,7 +76,7 @@ const SITE_CONFIG = {
       prices: { bust: 55, half: 70, full: 100 },
       extraCharPrice: 35,
       bgRangeLabel: "+$10 – $30",
-      examples: ["images/simple1.jpg", "images/anthro.jpg"]
+      examples: ["images/simple1.jpg", "images/simple2.jpg"]
     },
     {
       id: "full",
