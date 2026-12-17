@@ -180,9 +180,27 @@ const SITE_CONFIG = {
   },
   gallery: [
     {
-      title: "Dragon Example",
+      title: "Dragon Example (1)",
       tag: "Full Colored • Dragon",
       image: "images/dragon1.jpg",
+      isNsfw: false
+    },
+    {
+      title: "Dragon Example (2)",
+      tag: "Full Colored • Dragon",
+      image: "images/dragon2.jpg",
+      isNsfw: false
+    },
+    {
+      title: "Dragon Example (3)",
+      tag: "Full Colored • Dragon",
+      image: "images/dragon2.jpg",
+      isNsfw: false
+    },
+    {
+      title: "Dragon Example (4)",
+      tag: "Full Colored • Dragon",
+      image: "images/dragon4.jpg",
       isNsfw: false
     },
     {
@@ -192,9 +210,21 @@ const SITE_CONFIG = {
       isNsfw: false
     },
     {
-      title: "Anthro Art",
+      title: "Anthro Art (1)",
       tag: "Simple Colored • Anthro",
       image: "images/anthro.jpg",
+      isNsfw: false
+    },
+    {
+      title: "Anthro Art (2)",
+      tag: "Full Colored • Anthro",
+      image: "images/anthro2.jpg",
+      isNsfw: false
+    },
+    {
+      title: "Anthro Art (3)",
+      tag: "Full Colored • Anthro",
+      image: "images/anthro3.jpg",
       isNsfw: false
     },
     {
@@ -204,19 +234,31 @@ const SITE_CONFIG = {
       isNsfw: true
     },
     {
-      title: "Vibe Scene",
-      tag: "Full Colored • Detailed BG",
-      image: "images/vibe.jpg",
-      isNsfw: false
-    },
-    {
       title: "NSFW Example",
       tag: "NSFW / Gore • 18+",
       image: "images/nsfw2.jpg",
       isNsfw: true
     },
     {
-      title: "Avatar Example",
+      title: "Vibe Scene",
+      tag: "Full Colored • Detailed BG",
+      image: "images/vibe.jpg",
+      isNsfw: false
+    },
+     {
+      title: "Avatar Example (1)",
+      tag: "Simple Colored • Not detailed BG",
+      image: "images/avatar2.jpg",
+      isNsfw: false
+    },
+     {
+      title: "Avatar Example (2)",
+      tag: "Simple Colored • Not detailed BG",
+      image: "images/avatar3.jpg",
+      isNsfw: false
+    },
+    {
+      title: "Avatar Example (2)",
       tag: "Simple Colored • Not detailed BG",
       image: "images/avatar.jpg",
       isNsfw: false
