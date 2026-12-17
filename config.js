@@ -194,7 +194,7 @@ const SITE_CONFIG = {
     {
       title: "Dragon Example (3)",
       tag: "Full Colored • Dragon",
-      image: "images/dragon2.jpg",
+      image: "images/dragon3.jpg",
       isNsfw: false
     },
     {
