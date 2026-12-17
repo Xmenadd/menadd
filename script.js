@@ -482,6 +482,7 @@
   }
 
   // ==================== GALLERY & NSFW TOGGLE ====================
+ // ==================== GALLERY & NSFW TOGGLE ====================
   let showNsfw = false;
   const revealedIndividual = new Set();
 
@@ -489,6 +490,7 @@
     const grid = document.getElementById("gallery-grid");
     grid.innerHTML = SITE_CONFIG.gallery
       .map((item, idx) => {
+        const isIndividuallyRevealed = item.isNsfw && !showNsfw && revealedIndividual.has(idx);
         const isBlurred = item.isNsfw && !showNsfw && !revealedIndividual.has(idx);
         const src =
           item.image ||
@@ -509,6 +511,11 @@
                 </div>`
               : ""
           }
+          ${
+            isIndividuallyRevealed
+              ? `<button type="button" class="gallery-reblur-btn" data-reblur-idx="${idx}">Hide 18+</button>`
+              : ""
+          }
           <div class="gallery-item__caption">
             <strong>${item.title}</strong>
             <span>${item.tag}</span>
@@ -522,10 +529,22 @@
     const toggle = document.getElementById("nsfw-toggle-checkbox");
     toggle.addEventListener("change", () => {
       showNsfw = toggle.checked;
+      if (!showNsfw) {
+        revealedIndividual.clear();
+      }
       renderGallery();
     });
 
     document.getElementById("gallery-grid").addEventListener("click", (e) => {
+      const reblurBtn = e.target.closest("[data-reblur-idx]");
+      if (reblurBtn) {
+        e.stopPropagation();
+        const idx = Number(reblurBtn.getAttribute("data-reblur-idx"));
+        revealedIndividual.delete(idx);
+        renderGallery();
+        return;
+      }
+
       const card = e.target.closest("[data-gallery-idx]");
       if (!card) return;
       const idx = Number(card.getAttribute("data-gallery-idx"));
