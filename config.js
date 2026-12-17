@@ -258,7 +258,7 @@ const SITE_CONFIG = {
       isNsfw: false
     },
     {
-      title: "Avatar Example (2)",
+      title: "Avatar Example (3)",
       tag: "Simple Colored • Not detailed BG",
       image: "images/avatar.jpg",
       isNsfw: false
