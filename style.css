@@ -1,13 +1,12 @@
-/* Optional: If you add Behrens Antiqua font files into /fonts/, uncomment below!
 @font-face {
   font-family: "Behrens Antiqua";
   src: url("fonts/BehrensAntiqua.woff2") format("woff2"),
-       url("fonts/BehrensAntiqua.ttf") format("truetype");
+       url("fonts/BehrensAntiqua.ttf") format("truetype"),
+       url("fonts/BehrensAntiqua.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
-*/
 
 /* ==================== DARK THEME (DEFAULT) ==================== */
 :root,
@@ -45,9 +44,10 @@
   --font-display: "Behrens Antiqua", "Amarante", Georgia, serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --radius-lg: 24px;
-  --radius-md: 14px;
-  --radius-pill: 999px;
+  /* Less rounded corners */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-pill: 8px;
 }
 
 /* ==================== LIGHT THEME (YELLOW & PURPLE) ==================== */
@@ -223,7 +223,7 @@ body {
   text-shadow: var(--title-shadow);
 }
 
-/* ==================== HERO CARD (LARGER) ==================== */
+/* ==================== HERO CARD ==================== */
 .hero-card {
   position: relative;
   width: 100%;
@@ -266,7 +266,7 @@ body {
 .avatar-ring {
   width: 90px;
   height: 90px;
-  border-radius: 50%;
+  border-radius: var(--radius-lg);
   padding: 3px;
   background: linear-gradient(135deg, var(--gold), var(--purple-mid));
   flex-shrink: 0;
@@ -276,7 +276,7 @@ body {
 .avatar-ring img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: calc(var(--radius-lg) - 3px);
   object-fit: cover;
   display: block;
   background: var(--card-frame);
@@ -345,7 +345,7 @@ body {
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 14px 22px;
+  padding: 14px 20px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
   background: var(--surface);
@@ -377,12 +377,6 @@ body {
   box-shadow: 0 8px 28px rgba(245, 197, 24, 0.44);
 }
 
-.nav-btn__arrow {
-  font-size: 1.15rem;
-  line-height: 1;
-  opacity: 0.85;
-}
-
 /* Showcase right column + "Pick commission type:" */
 .hero-showcase-wrap {
   display: flex;
@@ -393,7 +387,7 @@ body {
 .showcase-heading {
   margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.15rem;
   letter-spacing: 0.08em;
   color: var(--title-color);
   text-align: center;
@@ -413,7 +407,7 @@ body {
   width: 162px;
   background: var(--card-frame);
   border: 1px solid var(--border-gold);
-  border-radius: 13px;
+  border-radius: var(--radius-md);
   padding: 8px 8px 10px;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
   cursor: pointer;
@@ -443,7 +437,7 @@ body {
   width: 100%;
   height: 152px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 5px;
   display: block;
   background: #120b20;
 }
@@ -477,7 +471,7 @@ body {
 .social-icon-btn {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -533,10 +527,23 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
-.back-btn,
+/* Larger top-left Home button */
+.back-btn {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
 .cta-mini {
   background: var(--surface);
   border: 1px solid var(--border-subtle);
@@ -565,7 +572,7 @@ body {
   width: 36px;
   height: 36px;
   margin: 0 auto 10px;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -609,7 +616,7 @@ body {
 
 .price-card__title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   color: var(--title-color);
   margin: 0;
   letter-spacing: 0.05em;
@@ -667,7 +674,7 @@ body {
 
 .price-example-thumb {
   position: relative;
-  border-radius: 9px;
+  border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   aspect-ratio: 1 / 1;
@@ -701,7 +708,7 @@ body {
   letter-spacing: 0.1em;
   text-align: center;
   color: var(--purple-soft);
-  font-size: 1.15rem;
+  font-size: 1.22rem;
   margin: 0 0 16px;
 }
 
@@ -858,7 +865,7 @@ body {
 .counter-btn {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--surface);
   color: var(--text-main);
@@ -944,7 +951,7 @@ body {
 .field input,
 .field textarea {
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--input-bg);
   color: var(--text-main);
@@ -1020,7 +1027,7 @@ body {
 .order-preview-pre {
   margin: 0 0 14px;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--input-bg);
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
@@ -1054,7 +1061,7 @@ body {
 .nsfw-toggle__track {
   width: 42px;
   height: 24px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--surface);
   border: 1px solid var(--border-subtle);
   position: relative;
@@ -1068,7 +1075,7 @@ body {
   left: 2px;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: 4px;
   background: var(--purple-soft);
   transition: transform 0.2s;
 }
@@ -1158,6 +1165,30 @@ body {
   font-size: 0.72rem;
 }
 
+.gallery-reblur-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(245, 197, 24, 0.55);
+  background: rgba(15, 9, 26, 0.82);
+  color: #ffe270;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.gallery-reblur-btn:hover {
+  transform: scale(1.05);
+  background: rgba(245, 197, 24, 0.92);
+  color: #160e26;
+}
+
 /* ==================== BUTTONS & LIGHTBOX ==================== */
 .page-bottom-actions {
   display: flex;
@@ -1228,7 +1259,7 @@ body {
   right: 22px;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
@@ -1245,7 +1276,7 @@ body {
 .lightbox__content img {
   max-width: 100%;
   max-height: 78vh;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -1296,27 +1327,4 @@ body {
   .page-panel {
     padding: 22px 18px 28px;
   }
-}
-.gallery-reblur-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 3;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 197, 24, 0.55);
-  background: rgba(15, 9, 26, 0.82);
-  color: #ffe270;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: transform 0.15s ease, background 0.15s ease;
-}
-
-.gallery-reblur-btn:hover {
-  transform: scale(1.05);
-  background: rgba(245, 197, 24, 0.92);
-  color: #160e26;
 }
