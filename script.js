@@ -236,8 +236,6 @@
     document.getElementById("tos-rules-list").innerHTML = SITE_CONFIG.tos.rules
       .map((rule) => `<li>${rule}</li>`)
       .join("");
-
-    document.getElementById("lava-btn").href = SITE_CONFIG.lavaTopUrl;
   }
 
   // ==================== ORDER BUILDER ====================
