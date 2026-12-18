@@ -56,18 +56,15 @@
               <span id="slots-text" class="slots-text">6/6 slots available</span>
             </div>
 
-            <!-- 3 Main Navigation Buttons -->
+            <!-- 3 Main Navigation Buttons (without arrows) -->
             <nav class="hero-nav" aria-label="Main sections">
               <button class="nav-btn" data-go="tos">
-                <span class="nav-btn__arrow">›</span>
                 <span>T.O.S. &amp; Price List</span>
               </button>
               <button class="nav-btn nav-btn--accent" data-go="builder">
-                <span class="nav-btn__arrow">›</span>
                 <span>Order Builder</span>
               </button>
               <button class="nav-btn" data-go="gallery">
-                <span class="nav-btn__arrow">›</span>
                 <span>Art Gallery</span>
               </button>
             </nav>
@@ -94,7 +91,6 @@
       <div class="page-panel page-panel--medium">
         <div class="page-topbar">
           <button class="back-btn" data-go="home">‹ Home</button>
-          <button class="cta-mini" data-go="builder">Open Order Builder ›</button>
         </div>
 
         <header class="page-header">
@@ -146,11 +142,7 @@
         </div>
 
         <div class="page-bottom-actions">
-          <a id="lava-btn" class="pill-btn pill-btn--outline" href="#" target="_blank" rel="noopener noreferrer">
-            Pay via Lava.top ↗
-          </a>
-          <button class="pill-btn pill-btn--gold" data-go="builder">Go to Order Builder ›</button>
-          <button class="pill-btn" data-go="home">✓ Home</button>
+          <button class="pill-btn pill-btn--gold" data-go="builder">Go to Order Builder</button>
         </div>
       </div>
     </section>
@@ -160,7 +152,7 @@
       <div class="page-panel page-panel--medium">
         <div class="page-topbar">
           <button class="back-btn" data-go="home">‹ Home</button>
-          <button class="cta-mini" data-go="tos">View T.O.S. &amp; Examples ›</button>
+          <button class="cta-mini" data-go="tos">View T.O.S. &amp; Examples</button>
         </div>
 
         <!-- Price List repeated at the top of Order Builder -->
@@ -254,7 +246,7 @@
               <div id="total-breakdown" class="summary-breakdown">Sketch • Bust ($25) • Est. ~1 week</div>
             </div>
             <button type="button" id="submit-order-btn" class="pill-btn pill-btn--gold pill-btn--lg">
-              Copy Order &amp; Open Discord ↗
+              Copy Order &amp; Open Discord
             </button>
           </div>
         </form>
@@ -262,7 +254,7 @@
         <!-- Result / Copy confirmation panel -->
         <div id="order-result-box" class="order-result hidden" role="status" aria-live="polite">
           <div class="order-result__header">
-            <span class="order-result__badge">✓ Copied to clipboard!</span>
+            <span class="order-result__badge">Copied to clipboard!</span>
             <button type="button" id="copy-again-btn" class="cta-mini">Copy again</button>
           </div>
           <p class="order-result__hint">
@@ -271,10 +263,10 @@
           <pre id="order-preview-text" class="order-preview-pre"></pre>
           <div class="order-result__actions">
             <a id="discord-server-link" class="pill-btn pill-btn--gold" href="#" target="_blank" rel="noopener noreferrer">
-              Join Discord Server ↗
+              Join Discord Server
             </a>
             <a id="discord-dm-link" class="pill-btn pill-btn--outline" href="#" target="_blank" rel="noopener noreferrer">
-              Open Discord DM ↗
+              Open Discord DM
             </a>
           </div>
         </div>
@@ -299,11 +291,6 @@
         </header>
 
         <div id="gallery-grid" class="gallery-grid"></div>
-
-        <div class="page-bottom-actions">
-          <button class="pill-btn pill-btn--gold" data-go="builder">Commission Similar ›</button>
-          <button class="pill-btn" data-go="home">✓ Home</button>
-        </div>
       </div>
     </section>
   </main>
